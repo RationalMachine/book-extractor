@@ -1,0 +1,62 @@
+{
+  "title": "Book Reference Library",
+  "description": "A searchable database of book references extracted from various sources. Includes works cited by Shashi Tharoor and others.",
+  "license": "MIT",
+  "license_url": "https://opensource.org/licenses/MIT",
+  "source_url": "https://github.com/yourusername/book-extractor",
+  "src": [
+    "src/database.py",
+    "src/main.py",
+    "src/cleaners.py",
+    "src/utils.py"
+  ],
+  "about": "This database contains bibliographic references extracted from PDF documents. It uses SQLite for robust querying and relationship tracking between authors, books, and source documents.",
+  "databases": {
+    "library": {
+      "title": "Book Reference Library",
+      "description": "Main database containing books, authors, and source documents",
+      "tables": {
+        "books": {
+          "title": "Books",
+          "description": "Complete catalog of referenced books with metadata",
+          "columns": {
+            "id": "Unique identifier",
+            "title": "Book title",
+            "type": "Type (Book, Article, Paper)",
+            "isbn": "ISBN identifier",
+            "year": "Publication year",
+            "cover_url": "Link to cover image"
+          }
+        },
+        "authors": {
+          "title": "Authors",
+          "description": "Unique authors in the database",
+          "columns": {
+            "id": "Unique identifier",
+            "name": "Author name",
+            "normalized_name": "Normalized name for deduplication"
+          }
+        },
+        "sources": {
+          "title": "Sources",
+          "description": "Source documents (PDFs) that references were extracted from",
+          "columns": {
+            "id": "Unique identifier",
+            "name": "Source document name",
+            "file_path": "Path to PDF file",
+            "description": "Description of the source"
+          }
+        }
+      }
+    }
+  },
+  "plugins": {
+    "datasette-json-html": {
+      "columns": [
+        "cover_url",
+        "metadata_json"
+      ]
+    },
+    "datasette-vega": true
+  }
+}

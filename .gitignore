@@ -1,0 +1,41 @@
+# Virtual Environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Python
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Data files
+data/raw_text/*
+data/inbox/*
+!data/raw_text/.gitkeep
+!data/inbox/.gitkeep
+
+# Temporary files
+*.tmp
+*.temp
+*_old.csv
+*_advanced.csv
+babur_text.txt
+nastik_text.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archives
+archive/
